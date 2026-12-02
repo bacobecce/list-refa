@@ -1,0 +1,6 @@
+.list { margin: 0; padding: 0 0 0 2rem; border-top: 1px solid var(--line); }
+.row { border-bottom: 1px solid var(--line); }
+.row::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; }
+.text { overflow-wrap: anywhere; white-space: pre-wrap; }
+.empty { margin: 0; color: var(--muted); }

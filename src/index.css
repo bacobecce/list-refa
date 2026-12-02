@@ -1,0 +1,19 @@
+:root {
+  --bg: #eef2f4;
+  --surface: #ffffff;
+  --ink: #13232e;
+  --muted: #5a6b77;
+  --line: #d3dce2;
+  --accent: #1b7f4b;
+  --danger: #b3261e;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}

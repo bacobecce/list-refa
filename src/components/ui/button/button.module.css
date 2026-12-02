@@ -1,0 +1,13 @@
+.button {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.button:disabled { opacity: 0.45; cursor: not-allowed; }
+.primary { background: var(--accent); color: #fff; }
+.danger { background: var(--danger); color: #fff; }
+.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
