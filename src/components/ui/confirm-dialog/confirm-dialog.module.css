@@ -1,3 +1,15 @@
-.dialog { max-width: 22rem; padding: 1.25rem; border: 0; border-radius: 8px; color: var(--ink); }
-.dialog::backdrop { background: rgb(19 35 46 / 0.55); }
-.actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1rem; }
+.dialog {
+  width: min(24rem, calc(100% - 2rem));
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 20px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-3);
+}
+.dialog[open] { animation: pop 0.25s var(--ease); }
+.dialog[open]::backdrop { background: rgb(16 49 47 / 0.45); backdrop-filter: blur(4px); animation: fade 0.25s ease; }
+.message { margin: 0; font-weight: 500; }
+.actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.25rem; }
+@keyframes pop { from { opacity: 0; transform: scale(0.92) translateY(8px); } }
+@keyframes fade { from { opacity: 0; } }

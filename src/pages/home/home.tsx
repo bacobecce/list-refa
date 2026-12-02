@@ -31,24 +31,27 @@ export function Home() {
 
   return (
     <main className={styles.page}>
-      <h1 className={styles.title}>List REFA</h1>
+      <header className={styles.header}>
+        <h1 className={styles.title}>List REFA</h1>
+        <span key={items.length} className={styles.count}>{items.length} item</span>
+      </header>
 
       <ListForm onSubmit={add} />
 
-      <div className={styles.toolbar}>
+      {error && <p className={styles.error} role="alert">{error}</p>}
+
+      <h2 className={styles.heading}>Daftar</h2>
+      {loading ? <p className={styles.loading}>Memuat…</p> : <ListView items={items} onDelete={remove} />}
+
+      <div className={styles.bar}>
         <Button onClick={sendToWhatsApp} disabled={empty}>Kirim ke WhatsApp</Button>
         <Button variant="ghost" onClick={copyMessage} disabled={empty}>
-          {copied ? 'Tersalin' : 'Salin teks'}
+          {copied ? '✓ Tersalin' : 'Salin teks'}
         </Button>
         <Button variant="danger" onClick={() => setConfirmReset(true)} disabled={empty}>
           Reset semua
         </Button>
       </div>
-
-      {error && <p className={styles.error}>{error}</p>}
-
-      <h2 className={styles.heading}>Daftar ({items.length})</h2>
-      {loading ? <p>Memuat…</p> : <ListView items={items} onDelete={remove} />}
 
       <ConfirmDialog
         open={confirmReset}

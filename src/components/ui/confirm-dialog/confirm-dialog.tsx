@@ -22,7 +22,7 @@ export function ConfirmDialog({ open, message, confirmLabel = 'Ya, hapus', onCon
 
   return (
     <dialog ref={ref} className={styles.dialog} onCancel={onCancel}>
-      <p>{message}</p>
+      <p className={styles.message}>{message}</p>
       <div className={styles.actions}>
         <Button variant="ghost" onClick={onCancel}>Batal</Button>
         <Button variant="danger" onClick={onConfirm}>{confirmLabel}</Button>

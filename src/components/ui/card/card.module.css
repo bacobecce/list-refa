@@ -1,0 +1,3 @@
+.card { padding: 1.25rem; border-radius: var(--radius); background: var(--paper); }
+.low { box-shadow: var(--shadow-1); }
+.high { box-shadow: var(--shadow-2); }
