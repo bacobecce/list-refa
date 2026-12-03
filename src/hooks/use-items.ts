@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { addItems, deleteItem, fetchItems, resetItems } from '../services/items'
+import { toMessage } from '../lib/errors'
 import type { Item } from '../types/item'
-
-const toMessage = (e: unknown) => (e as { message?: string })?.message ?? 'Terjadi kesalahan'
 
 export function useItems() {
   const [items, setItems] = useState<Item[]>([])

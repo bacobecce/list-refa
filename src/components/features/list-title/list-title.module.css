@@ -1,0 +1,12 @@
+.card { display: grid; gap: 0.6rem; animation: rise 0.5s var(--ease) 0.04s backwards; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.label { color: var(--muted); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.title { margin: 0; font-size: 1.2rem; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; animation: fade 0.3s ease; }
+.placeholder { margin: 0; color: var(--muted); }
+.edit { display: grid; gap: 0.6rem; animation: fade 0.25s ease; }
+.edit .field { min-height: 5rem; }
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.count { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 0.5rem; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes fade { from { opacity: 0; } }

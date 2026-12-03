@@ -1,8 +1,10 @@
 import type { Item } from '../types/item'
 
-// Seluruh list digabung jadi satu pesan bernomor.
-export function buildMessage(items: Item[]): string {
-  return items.map((item, i) => `${i + 1}. ${item.content}`).join('\n')
+// Judul (bila ada) dicetak tebal di WhatsApp dengan *teks*, lalu satu baris kosong, lalu daftar bernomor.
+export function buildMessage(items: Item[], title = ''): string {
+  const list = items.map((item, i) => `${i + 1}. ${item.content}`).join('\n')
+  const heading = title.replace(/\*/g, '').replace(/\s+/g, ' ').trim()
+  return heading ? `*${heading}*\n\n${list}` : list
 }
 
 export function buildWhatsAppUrl(text: string): string {
