@@ -14,6 +14,11 @@
 .row:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
 .fresh { animation: rise 0.45s var(--ease) backwards, flash 1.6s ease-out; }
 .leaving { animation: leave 0.22s var(--ease) forwards; pointer-events: none; }
+.editing { align-items: flex-start; box-shadow: var(--shadow-2); }
+.editing:hover { transform: none; }
+.editing .badge { margin-top: 0.3rem; }
+.actions { flex: none; display: flex; gap: 0.15rem; }
+.row .editBtn:hover:not(:disabled) { background: var(--lagoon-soft); color: var(--lagoon-dark); }
 .badge {
   flex: none;
   display: grid;

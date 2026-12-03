@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { addItems, deleteItem, fetchItems, resetItems } from '../services/items'
+import { addItems, deleteItem, fetchItems, resetItems, updateItem } from '../services/items'
 import { toMessage } from '../lib/errors'
 import type { Item } from '../types/item'
 
@@ -43,6 +43,7 @@ export function useItems() {
     loading,
     error,
     add: (lines: string[]) => run(() => addItems(lines)),
+    edit: (id: number, content: string) => run(() => updateItem(id, content)),
     remove: (id: number) => run(() => deleteItem(id)),
     reset: () => run(resetItems),
   }

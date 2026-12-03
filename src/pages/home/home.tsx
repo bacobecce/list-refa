@@ -10,7 +10,7 @@ import { buildMessage, buildWhatsAppUrl } from '../../lib/whatsapp'
 import styles from './home.module.css'
 
 export function Home() {
-  const { items, loading, error, add, remove, reset } = useItems()
+  const { items, loading, error, add, edit, remove, reset } = useItems()
   const { title, error: titleError, save: saveTitle } = useListTitle()
   const errorMessage = error ?? titleError
   const [confirmReset, setConfirmReset] = useState(false)
@@ -47,7 +47,7 @@ export function Home() {
       {errorMessage && <p className={styles.error} role="alert">{errorMessage}</p>}
 
       <h2 className={styles.heading}>Daftar</h2>
-      {loading ? <p className={styles.loading}>Memuat…</p> : <ListView items={items} onDelete={remove} />}
+      {loading ? <p className={styles.loading}>Memuat…</p> : <ListView items={items} onEdit={edit} onDelete={remove} />}
 
       <div className={styles.bar}>
         <Button onClick={sendToWhatsApp} disabled={empty}>Kirim ke WhatsApp</Button>

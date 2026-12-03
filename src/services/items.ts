@@ -19,6 +19,17 @@ export async function addItems(lines: string[]): Promise<void> {
   if (error) throw error
 }
 
+// Hanya kolom content yang diubah. id dan created_at (penentu nomor urut) tidak disentuh,
+// jadi item tetap berada di urutan yang sama.
+export async function updateItem(id: number, content: string): Promise<void> {
+  const { data, error } = await supabase.from(TABLE).update({ content }).eq('id', id).select('id')
+  if (error) throw error
+  // Update yang ditolak RLS atau mengenai item yang sudah terhapus tidak menghasilkan error, hanya nol baris.
+  if (!data || data.length === 0) {
+    throw new Error('Perubahan tidak tersimpan: item sudah dihapus atau izin edit di Supabase belum aktif.')
+  }
+}
+
 export async function deleteItem(id: number): Promise<void> {
   const { error } = await supabase.from(TABLE).delete().eq('id', id)
   if (error) throw error
