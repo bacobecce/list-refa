@@ -179,8 +179,10 @@ export function OptionSelect({ label, value, onChange, api, withPrice = false }:
                     </div>
                   ) : (
                     <>
-                      <span className={styles.name}>{option.name}</span>
-                      {withPrice && <span className={styles.price}>Rp {formatPrice(option.price ?? 0)}</span>}
+                      <span className={styles.info}>
+                        <span className={styles.name}>{option.name}</span>
+                        {withPrice && <span className={styles.price}>Rp {formatPrice(option.price ?? 0)}</span>}
+                      </span>
                       <Button variant="icon" className={styles.editBtn} aria-label={`Ubah ${option.name}`} onClick={() => startEdit(option)} disabled={busy || editingId !== null}>
                         <PencilIcon />
                       </Button>

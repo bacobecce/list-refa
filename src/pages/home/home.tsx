@@ -23,12 +23,12 @@ export function Home() {
   const empty = items.length === 0
 
   const sendToWhatsApp = () => {
-    window.open(buildWhatsAppUrl(buildMessage(items, title)), '_blank', 'noopener,noreferrer')
+    window.open(buildWhatsAppUrl(buildMessage(items, title, printTypes.options)), '_blank', 'noopener,noreferrer')
   }
 
   // Cadangan bila list terlalu panjang untuk link WhatsApp.
   const copyMessage = async () => {
-    await navigator.clipboard.writeText(buildMessage(items, title))
+    await navigator.clipboard.writeText(buildMessage(items, title, printTypes.options))
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -59,10 +59,10 @@ export function Home() {
       <div className={styles.bar}>
         <Button onClick={sendToWhatsApp} disabled={empty}>Kirim ke WhatsApp</Button>
         <Button variant="ghost" onClick={copyMessage} disabled={empty}>
-          {copied ? '✓ Tersalin' : 'Salin teks'}
+          {copied ? '✓ Tersalin' : 'Salin'}
         </Button>
         <Button variant="danger" onClick={() => setConfirmReset(true)} disabled={empty}>
-          Reset semua
+          Reset
         </Button>
       </div>
 

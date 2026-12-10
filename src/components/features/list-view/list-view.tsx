@@ -127,13 +127,19 @@ export function ListView({ items, options, onEdit, onDelete }: Props) {
                     )}
                   </div>
                   {!isLegacy(item) && (
-                    <dl className={styles.meta}>
-                      <div><dt>Cetakan</dt><dd>{item.print_type}</dd></div>
-                      <div><dt>Jumlah</dt><dd>{item.qty > 0 ? `${item.qty} lbr` : '-'}</dd></div>
-                      <div><dt>Desainer</dt><dd>{item.designer}</dd></div>
-                      <div><dt>OPS</dt><dd>{item.ops_no || '-'}</dd></div>
-                      <div><dt>REFA</dt><dd>{item.refa_no || '-'}</dd></div>
-                    </dl>
+                    <>
+                      <p className={styles.summary}>
+                        <span className={styles.type}>{item.print_type}</span>
+                        {item.qty > 0 && <span className={styles.qty}>{item.qty} lbr</span>}
+                        <span>{item.designer}</span>
+                      </p>
+                      {(item.ops_no || item.refa_no) && (
+                        <p className={styles.codes}>
+                          {item.ops_no && <span><b>OPS</b> {item.ops_no}</span>}
+                          {item.refa_no && <span><b>REFA</b> {item.refa_no}</span>}
+                        </p>
+                      )}
+                    </>
                   )}
                 </div>
                 <span className={styles.actions}>

@@ -34,14 +34,18 @@
 }
 .body { flex: 1; min-width: 0; display: grid; gap: 0.35rem; }
 .head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.4rem 0.75rem; }
-.name { font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; }
+.name { font-size: 1.02rem; font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; }
 .paid, .unpaid { flex: none; padding: 0.1rem 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
 .paid { background: var(--lagoon-soft); color: var(--lagoon-dark); }
 .unpaid { background: var(--coral-soft); color: var(--coral); }
-.meta { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.25rem 1rem; font-size: 0.85rem; }
-.meta div { min-width: 0; }
-.meta dt { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
-.meta dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.summary { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0; font-size: 0.95rem; }
+.summary span { overflow-wrap: break-word; }
+.summary span + span::before { content: "·"; margin: 0 0.45rem; color: var(--muted); font-weight: 700; }
+.type { font-weight: 600; }
+.qty { font-weight: 700; color: var(--lagoon-dark); }
+.codes { margin: 0; display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; color: var(--muted); font-size: 0.85rem; }
+.codes span { overflow-wrap: anywhere; }
+.codes b { margin-right: 0.15rem; font-size: 0.75rem; letter-spacing: 0.03em; }
 .editor { flex: 1; min-width: 0; animation: flash-in 0.2s ease; }
 @keyframes flash-in { from { opacity: 0; } }
 .empty {
@@ -59,3 +63,10 @@
 @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
 @keyframes flash { from { background-color: var(--marigold); } }
 @keyframes leave { to { opacity: 0; transform: translateX(28px) scale(0.96); } }
+
+/* HP: ikon ubah/hapus ditumpuk di kanan supaya isi kartu dapat lebar lebih. */
+@media (max-width: 600px) {
+  .row { gap: 0.6rem; padding: 0.75rem 0.4rem 0.75rem 0.6rem; align-items: flex-start; }
+  .actions { flex-direction: column; gap: 0; }
+  .badge { width: 1.75rem; height: 1.75rem; font-size: 0.8rem; margin-top: 0.1rem; }
+}

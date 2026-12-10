@@ -11,4 +11,3 @@
   overflow-wrap: anywhere;
 }
 .warn { margin: 0; padding: 0.5rem 0.75rem; border-radius: 10px; background: #fff6dc; color: #7a5a00; font-size: 0.85rem; font-weight: 600; }
-.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }

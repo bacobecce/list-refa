@@ -14,9 +14,10 @@
 }
 .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
 .item { display: flex; align-items: center; gap: 0.35rem; }
-.name { flex: 1; min-width: 0; padding-left: 0.25rem; overflow-wrap: anywhere; }
+.info { flex: 1; min-width: 0; display: grid; padding-left: 0.25rem; }
+.name { overflow-wrap: break-word; }
 .editBtn:hover:not(:disabled) { background: var(--lagoon-soft); color: var(--lagoon-dark); }
-.price { flex: none; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.price { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 .editRow { flex: 1; min-width: 0; display: grid; gap: 0.4rem; }
 .editLine, .addLine { display: flex; gap: 0.5rem; }
 .editLine > input, .addLine > input { flex: 1; min-width: 0; }
