@@ -1,0 +1,18 @@
+.box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  animation: fade 0.25s ease;
+}
+.turn { background: var(--lagoon-soft); color: var(--lagoon-dark); }
+.wait { background: #fff6dc; color: #7a5a00; }
+.fail { background: var(--coral-soft); color: var(--coral); }
+.dot { flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes pulse { 50% { transform: scale(1.5); opacity: 0.5; } }

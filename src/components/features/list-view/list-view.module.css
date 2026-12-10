@@ -32,7 +32,18 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.text { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.body { flex: 1; min-width: 0; display: grid; gap: 0.35rem; }
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.4rem 0.75rem; }
+.name { font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; }
+.paid, .unpaid { flex: none; padding: 0.1rem 0.65rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.paid { background: var(--lagoon-soft); color: var(--lagoon-dark); }
+.unpaid { background: var(--coral-soft); color: var(--coral); }
+.meta { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.25rem 1rem; font-size: 0.85rem; }
+.meta div { min-width: 0; }
+.meta dt { color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+.meta dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.editor { flex: 1; min-width: 0; animation: flash-in 0.2s ease; }
+@keyframes flash-in { from { opacity: 0; } }
 .empty {
   display: grid;
   justify-items: center;

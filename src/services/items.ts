@@ -1,5 +1,5 @@
 import { supabase } from './supabase'
-import type { Item } from '../types/item'
+import type { Item, OrderInput } from '../types/item'
 
 const TABLE = 'items'
 
@@ -14,15 +14,19 @@ export async function fetchItems(): Promise<Item[]> {
   return data ?? []
 }
 
-export async function addItems(lines: string[]): Promise<void> {
-  const { error } = await supabase.from(TABLE).insert(lines.map((content) => ({ content })))
+// content diisi nama customer: kolom lama itu wajib terisi dan dipakai sebagai cadangan tampilan.
+export async function addItem(order: OrderInput): Promise<void> {
+  const { error } = await supabase.from(TABLE).insert({ content: order.customer, ...order })
   if (error) throw error
 }
 
-// Hanya kolom content yang diubah. id dan created_at (penentu nomor urut) tidak disentuh,
-// jadi item tetap berada di urutan yang sama.
-export async function updateItem(id: number, content: string): Promise<void> {
-  const { data, error } = await supabase.from(TABLE).update({ content }).eq('id', id).select('id')
+// id dan created_at (penentu nomor urut) tidak disentuh, jadi item tetap berada di urutan yang sama.
+export async function updateItem(id: number, order: OrderInput): Promise<void> {
+  const { data, error } = await supabase
+    .from(TABLE)
+    .update({ content: order.customer, ...order })
+    .eq('id', id)
+    .select('id')
   if (error) throw error
   // Update yang ditolak RLS atau mengenai item yang sudah terhapus tidak menghasilkan error, hanya nol baris.
   if (!data || data.length === 0) {

@@ -1,5 +1,0 @@
-.edit { flex: 1; min-width: 0; display: grid; gap: 0.5rem; animation: fade 0.2s ease; }
-.edit .field { min-height: 2.9rem; max-height: 10rem; padding: 0.55rem 0.8rem; field-sizing: content; }
-.actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
-.actions .small { padding: 0.45rem 1rem; }
-@keyframes fade { from { opacity: 0; } }

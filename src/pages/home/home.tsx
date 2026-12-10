@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { Button } from '../../components/ui/button'
 import { ConfirmDialog } from '../../components/ui/confirm-dialog'
-import { ListForm } from '../../components/features/list-form'
+import { NewOrder } from '../../components/features/new-order'
 import { ListTitle } from '../../components/features/list-title'
 import { ListView } from '../../components/features/list-view'
+import { PriceRecap } from '../../components/features/price-recap'
 import { useItems } from '../../hooks/use-items'
+import { useOptions } from '../../hooks/use-options'
 import { useListTitle } from '../../hooks/use-list-title'
 import { buildMessage, buildWhatsAppUrl } from '../../lib/whatsapp'
 import styles from './home.module.css'
@@ -12,6 +14,9 @@ import styles from './home.module.css'
 export function Home() {
   const { items, loading, error, add, edit, remove, reset } = useItems()
   const { title, error: titleError, save: saveTitle } = useListTitle()
+  const printTypes = useOptions('print_types')
+  const designers = useOptions('designers')
+  const options = { printTypes, designers }
   const errorMessage = error ?? titleError
   const [confirmReset, setConfirmReset] = useState(false)
   const [copied, setCopied] = useState(false)
@@ -42,12 +47,14 @@ export function Home() {
 
       <ListTitle title={title} onSave={saveTitle} />
 
-      <ListForm onSubmit={add} />
+      <NewOrder options={options} onAdd={add} />
 
       {errorMessage && <p className={styles.error} role="alert">{errorMessage}</p>}
 
       <h2 className={styles.heading}>Daftar</h2>
-      {loading ? <p className={styles.loading}>Memuat…</p> : <ListView items={items} onEdit={edit} onDelete={remove} />}
+      {loading ? <p className={styles.loading}>Memuat…</p> : <ListView items={items} options={options} onEdit={edit} onDelete={remove} />}
+
+      {!loading && <PriceRecap items={items} printTypes={printTypes.options} />}
 
       <div className={styles.bar}>
         <Button onClick={sendToWhatsApp} disabled={empty}>Kirim ke WhatsApp</Button>

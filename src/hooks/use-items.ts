@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import { addItems, deleteItem, fetchItems, resetItems, updateItem } from '../services/items'
+import { addItem, deleteItem, fetchItems, resetItems, updateItem } from '../services/items'
 import { toMessage } from '../lib/errors'
-import type { Item } from '../types/item'
+import type { Item, OrderInput } from '../types/item'
 
 export function useItems() {
   const [items, setItems] = useState<Item[]>([])
@@ -42,8 +42,8 @@ export function useItems() {
     items,
     loading,
     error,
-    add: (lines: string[]) => run(() => addItems(lines)),
-    edit: (id: number, content: string) => run(() => updateItem(id, content)),
+    add: (order: OrderInput) => run(() => addItem(order)),
+    edit: (id: number, order: OrderInput) => run(() => updateItem(id, order)),
     remove: (id: number) => run(() => deleteItem(id)),
     reset: () => run(resetItems),
   }
