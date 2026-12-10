@@ -3,7 +3,10 @@ import type { Item, OrderInput } from '../types/item'
 
 const TABLE = 'items'
 
-// Urut terlama -> terbaru. id jadi penentu urutan bila beberapa item masuk bersamaan.
+const second = (iso: string) => Math.floor(new Date(iso).getTime() / 1000)
+
+// Urut berdasarkan waktu simpan (terlama -> terbaru). Pesanan yang disimpan pada detik yang sama
+// ("bersamaan") diurutkan menurut nomor antrian pengisinya; id jadi penentu terakhir.
 export async function fetchItems(): Promise<Item[]> {
   const { data, error } = await supabase
     .from(TABLE)
@@ -11,12 +14,24 @@ export async function fetchItems(): Promise<Item[]> {
     .order('created_at', { ascending: true })
     .order('id', { ascending: true })
   if (error) throw error
-  return data ?? []
+  return (data ?? []).sort(
+    (a, b) => second(a.created_at) - second(b.created_at) || (a.queue_no ?? 0) - (b.queue_no ?? 0) || a.id - b.id,
+  )
 }
 
+// Disimpan lewat fungsi server supaya nomor antrian sesi ini tercatat bersama pesanannya.
 // content diisi nama customer: kolom lama itu wajib terisi dan dipakai sebagai cadangan tampilan.
-export async function addItem(order: OrderInput): Promise<void> {
-  const { error } = await supabase.from(TABLE).insert({ content: order.customer, ...order })
+export async function addItem(order: OrderInput, session: string): Promise<void> {
+  const { error } = await supabase.rpc('queue_add_order', {
+    p_session: session,
+    p_customer: order.customer,
+    p_print_type: order.print_type,
+    p_qty: order.qty,
+    p_designer: order.designer,
+    p_paid: order.paid,
+    p_ops_no: order.ops_no,
+    p_refa_no: order.refa_no,
+  })
   if (error) throw error
 }
 

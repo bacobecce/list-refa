@@ -11,7 +11,8 @@ alter table public.items
   add column if not exists designer   text    not null default '',
   add column if not exists paid       boolean not null default false,
   add column if not exists ops_no     text    not null default '',
-  add column if not exists refa_no    text    not null default '';
+  add column if not exists refa_no    text    not null default '',
+  add column if not exists queue_no   bigint;   -- nomor antrian pengisi saat pesanan disimpan
 
 grant update (content, customer, print_type, qty, designer, paid, ops_no, refa_no) on public.items to anon;
 
@@ -50,8 +51,9 @@ create policy "anon akses desainer" on public.designers for all to anon using (t
 -- Desainer awal
 insert into public.designers (name) values ('Widy'), ('Takim') on conflict do nothing;
 
--- 3) Antrian pengisi form
---    Tabel ini tidak bisa diakses langsung; semua lewat dua fungsi di bawah.
+-- 3) Nomor antrian
+--    Setiap orang yang membuka form mendapat nomor antrian unik (tidak pernah dipakai dua kali).
+--    Tabel ini tidak bisa diakses langsung; semua lewat fungsi di bawah.
 create table if not exists public.form_queue (
   id bigint generated always as identity primary key,
   session_id uuid not null unique,
@@ -60,28 +62,45 @@ create table if not exists public.form_queue (
 );
 alter table public.form_queue enable row level security;
 
--- Dipanggil tiap beberapa detik oleh browser yang membuka halaman.
--- Peserta yang tidak mengirim ping selama 20 detik (tab ditutup, HP mati, dsb.) dikeluarkan.
--- Hasil: nomor antrian peserta ini (1 = giliran sekarang).
-create or replace function public.queue_ping(p_session uuid)
-returns int
+-- Versi sebelumnya mengembalikan posisi antrian; sekarang mengembalikan nomor antrian.
+drop function if exists public.queue_ping(uuid);
+
+-- Internal: memberi nomor antrian ke sesi ini bila belum punya, atau memperpanjang nomor yang ada.
+-- Nomor antrian milik tab yang tidak mengirim sinyal selama 20 detik (tab ditutup, HP mati) dihapus.
+create or replace function public.queue_touch(p_session uuid)
+returns bigint
 language plpgsql
 security definer
 set search_path = public
 as $$
 declare
-  my_id bigint;
-  pos int;
+  t bigint;
 begin
   delete from form_queue where last_seen < now() - interval '20 seconds';
 
-  insert into form_queue (session_id) values (p_session)
-  on conflict (session_id) do update set last_seen = now()
-  returning id into my_id;
-
-  select count(*) into pos from form_queue where id <= my_id;
-  return pos;
+  select id into t from form_queue where session_id = p_session;
+  if t is null then
+    insert into form_queue (session_id) values (p_session)
+    on conflict (session_id) do nothing
+    returning id into t;
+    if t is null then
+      select id into t from form_queue where session_id = p_session;
+    end if;
+  else
+    update form_queue set last_seen = now() where id = t;
+  end if;
+  return t;
 end;
+$$;
+
+-- Dipanggil browser tiap beberapa detik. Hasil: nomor antrian sesi ini.
+create or replace function public.queue_ping(p_session uuid)
+returns bigint
+language sql
+security definer
+set search_path = public
+as $$
+  select public.queue_touch(p_session);
 $$;
 
 create or replace function public.queue_leave(p_session uuid)
@@ -93,10 +112,45 @@ as $$
   delete from form_queue where session_id = p_session;
 $$;
 
-revoke all on function public.queue_ping(uuid)  from public;
-revoke all on function public.queue_leave(uuid) from public;
+-- Menyimpan satu pesanan dengan nomor antrian pengirimnya (queue_no), lalu menghabiskan nomor itu.
+-- Orang berikutnya (atau pengisian berikutnya) mendapat nomor baru.
+create or replace function public.queue_add_order(
+  p_session    uuid,
+  p_customer   text,
+  p_print_type text,
+  p_qty        integer,
+  p_designer   text,
+  p_paid       boolean,
+  p_ops_no     text,
+  p_refa_no    text
+)
+returns bigint
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  t bigint;
+  new_id bigint;
+begin
+  t := public.queue_touch(p_session);
+
+  insert into items (content, customer, print_type, qty, designer, paid, ops_no, refa_no, queue_no)
+  values (p_customer, p_customer, p_print_type, p_qty, p_designer, p_paid, p_ops_no, p_refa_no, t)
+  returning id into new_id;
+
+  delete from form_queue where id = t;
+  return new_id;
+end;
+$$;
+
+revoke all on function public.queue_touch(uuid)  from public;
+revoke all on function public.queue_ping(uuid)   from public;
+revoke all on function public.queue_leave(uuid)  from public;
+revoke all on function public.queue_add_order(uuid, text, text, integer, text, boolean, text, text) from public;
 grant execute on function public.queue_ping(uuid)  to anon;
 grant execute on function public.queue_leave(uuid) to anon;
+grant execute on function public.queue_add_order(uuid, text, text, integer, text, boolean, text, text) to anon;
 
 -- Muat ulang schema cache API supaya tabel dan fungsi baru langsung dikenali.
 notify pgrst, 'reload schema';

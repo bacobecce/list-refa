@@ -42,7 +42,7 @@ export function useItems() {
     items,
     loading,
     error,
-    add: (order: OrderInput) => run(() => addItem(order)),
+    add: (order: OrderInput, session: string) => run(() => addItem(order, session)),
     edit: (id: number, order: OrderInput) => run(() => updateItem(id, order)),
     remove: (id: number) => run(() => deleteItem(id)),
     reset: () => run(resetItems),

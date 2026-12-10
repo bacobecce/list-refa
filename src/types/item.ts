@@ -10,6 +10,8 @@ export type Item = {
   paid: boolean
   ops_no: string
   refa_no: string
+  // Nomor antrian pengisi saat pesanan disimpan. Kosong pada data lama.
+  queue_no: number | null
 }
 
 // Isian satu pesanan dari form.
